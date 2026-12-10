@@ -55,8 +55,12 @@ def translate_item(
         )
         payload = parse_translation(raw)
 
-    item.title_ru = payload["title_ru"].strip()
-    item.body_ru = payload["body_ru"].strip()
+    item.title_mt = payload["title_ru"].strip()
+    item.body_mt = payload["body_ru"].strip()
+
+    item.title_ru = item.title_mt    # замена заголовка и текста на машинный перевод
+    item.body_ru = item.body_mt
+    
     reasons = find_anomalies(item)
     item.review_reason = "; ".join(reasons)
     target = ContentStatus.PENDING_REVIEW if reasons else ContentStatus.TRANSLATED

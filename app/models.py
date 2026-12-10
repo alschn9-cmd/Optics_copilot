@@ -65,6 +65,8 @@ class ContentItem(SQLModel, table=True):
     source_type: SourceType
     title_original: str
     body_original: str
+    title_mt: str = ""          # добавление в таблицу ContentItem полей для записи машинного перевода
+    body_mt: str = ""
     title_ru: str = ""
     body_ru: str = ""
     review_reason: str = ""
