@@ -16,7 +16,7 @@ from app.models import (
 )
 from app.settings import get_settings
 from pipeline import PIPELINE_MODE_KEY, current_pipeline_mode
-from services.index import delete_item, upsert_item
+from services.index import delete_item, upsert_item, upsert_translation_example
 from services.publish import CMSClient
 
 _LOG_LINE = re.compile(r"^\d{4}-\d{2}-\d{2} ")
@@ -50,6 +50,7 @@ def publish_from_review(
     client = cms or CMSClient(session)
     client.create_or_update_post(item, mode="manual", actor="admin")
     upsert_item(session, item)
+    upsert_translation_example(session, item)
     session.refresh(item)
     return item
 

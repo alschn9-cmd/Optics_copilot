@@ -128,3 +128,41 @@ def _ids_for_item(collection, item_id: int | None) -> list[str]:
         return []
     found = collection.get(where={"item_id": item_id})
     return list(found.get("ids") or [])
+
+EXAMPLES_COLLECTION = "translation_examples"
+
+def upsert_translation_example(
+    session: Session,
+    item: ContentItem,
+    client: LLMClient | None = None,
+) -> None:
+    """Сохраняет пару оригинал → финальный перевод для few-shot."""
+    source = (item.body_original or item.title_original or "").strip()
+    target = (item.body_ru or item.title_ru or "").strip()
+    if not source or not target or item.id is None:
+        return
+
+    llm = client or LLMClient(session)
+    embedding = llm.embed(source, item_id=item.id)
+
+    collection = get_examples_collection()
+    collection.upsert(
+        ids=[f"ex_{item.id}"],
+        embeddings=[embedding],
+        documents=[target],
+        metadatas=[{
+            "content_item_id": item.id,
+            "source_text": source[:1500],
+            "source_type": getattr(item.source_type, "value", item.source_type),
+        }],
+    )
+    logger.info("saved translation example for item %s", item.id)
+
+
+def get_examples_collection(settings: Settings | None = None):
+    chosen = settings or get_settings()
+    client = chromadb.PersistentClient(path=chosen.chroma_persist_dir)
+    return client.get_or_create_collection(
+        name=EXAMPLES_COLLECTION,
+        metadata={"hnsw:space": "cosine"},
+    )

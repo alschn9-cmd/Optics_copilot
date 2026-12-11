@@ -64,6 +64,10 @@ def test_publish_saves_edits_then_indexes(session, monkeypatch):
 
     monkeypatch.setattr(CMSClient, "create_or_update_post", create_or_update_post)
     monkeypatch.setattr("admin.actions.upsert_item", upsert)
+    monkeypatch.setattr(
+        "admin.actions.upsert_translation_example",
+        lambda *args, **kwargs: None,
+    )
 
     saved = publish_from_review(session, item.id, "  Заголовок  ", "  Готовый текст  ")
 

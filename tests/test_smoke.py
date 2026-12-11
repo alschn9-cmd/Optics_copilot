@@ -92,7 +92,7 @@ def _mock_http(monkeypatch, listing: str, detail: str, seen: dict[str, str], cms
             return httpx.Response(
                 200,
                 json={"data": [{"embedding": [1.0, 0.0]}], "usage": {"prompt_tokens": 4}},
-            )
+                )
         if path.startswith("/wp-json/wp/v2/posts"):
             payload = json.loads(request.content)
             cms_titles.append(payload["title"])
@@ -152,8 +152,16 @@ def _fit(sentence: str, original_len: int, title: str) -> str:
 
 def _collection(monkeypatch):
     client = chromadb.EphemeralClient()
-    collection = client.get_or_create_collection("content", metadata={"hnsw:space": "cosine"})
+    collection = client.get_or_create_collection(
+        "content", metadata={"hnsw:space": "cosine"}
+    )
+    examples = client.get_or_create_collection(
+        "translation_examples", metadata={"hnsw:space": "cosine"}
+    )
     monkeypatch.setattr("services.index.get_collection", lambda settings=None: collection)
+    monkeypatch.setattr(
+        "services.index.get_examples_collection", lambda settings=None: examples
+    )
     return collection
 
 
