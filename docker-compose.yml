@@ -9,6 +9,7 @@ services:
       PIPELINE_LOG_PATH: /data/pipeline.log
     volumes:
       - app-data:/data
+      - ./uploads:/app/uploads
     restart: unless-stopped
 
   bot-api:
@@ -74,6 +75,7 @@ services:
       - "127.0.0.1:8501:8501"
     volumes:
       - app-data:/data
+      - ./uploads:/app/uploads
     restart: unless-stopped
 
 volumes:

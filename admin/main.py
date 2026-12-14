@@ -16,6 +16,7 @@ from admin.actions import (
     review_queue,
     set_pipeline_mode,
     usage_report,
+    create_item_from_pdf,
 )
 from app.db import engine, init_db
 from app.models import ContentItem
@@ -26,12 +27,13 @@ def main() -> None:
     st.set_page_config(page_title="Optics Copilot", layout="wide")
     if not _authenticated():
         return
-    page = st.sidebar.radio("Раздел", ["Очередь ревью", "Дашборд"])
+    page = st.sidebar.radio("Раздел", ["Очередь ревью", "Загрузка PDF", "Дашборд"])
     if page == "Очередь ревью":
         _review_page()
+    elif page == "Загрузка PDF":
+        _upload_page()
     else:
         _dashboard_page()
-
 
 def _authenticated() -> bool:
     if st.session_state.get("admin_authenticated"):
@@ -45,7 +47,6 @@ def _authenticated() -> bool:
             st.rerun()
         st.error("Неверный пароль")
     return False
-
 
 def _review_page() -> None:
     st.title("Очередь ревью")
@@ -92,6 +93,25 @@ def _review_page() -> None:
         if st.button("Отклонить"):
             _reject(detail["id"])
 
+def _upload_page() -> None:
+    st.title("Загрузка PDF")
+    uploaded = st.file_uploader("PDF с описанием продукта", type=["pdf"])
+    title = st.text_input("Заголовок (необязательно)", "")
+    if not uploaded:
+        st.caption("Выберите PDF-файл")
+        return
+    if st.button("Загрузить и отправить в пайплайн"):
+        try:
+            with _session() as session:
+                item = create_item_from_pdf(
+                    session,
+                    uploaded.getvalue(),
+                    uploaded.name,
+                    title_hint=title or None,
+                )
+            st.success(f"Создана запись #{item.id}, статус: {item.status.value}")
+        except Exception as exc:
+            st.error(f"Не удалось загрузить: {exc}")
 
 def _mode_switch() -> None:
     with _session() as session:
