@@ -1,0 +1,52 @@
+2026-12-11 16:46:36,151 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/feed/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:36,403 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/raytheon-completes-radar-manufacturing-facility-expansion-for-ltamds-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:36,627 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/uk-space-agency-calls-for-proposals-to-update-hydrographic-pnt-capability-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:36,798 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/jensen-huangs-statement-to-us-house-intelligence-committee-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:36,992 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/50m-boost-for-scaling-inference-lab-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:37,200 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/16000-humanoid-robots-sold-in-q3-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:37,425 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/thin-film-compact-termination-resistor-with-20-db-return-loss-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:37,640 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/efinix-launches-titanium-ti125-development-kit-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:37,853 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/products/sensors-products/vision-components-introducing-vc-mipi-blueline-camera-modules-at-ces-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:38,061 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/why-fine-pitch-assembly-is-becoming-a-materials-and-process-challenge-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:38,796 INFO httpx: HTTP Request: GET https://www.electronicsweekly.com/news/business/distribution/digikey-launches-its-annual-digiwish-holiday-giveaway-2026-12/ "HTTP/1.1 200 OK"
+2026-12-11 16:46:38,826 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/raytheon-completes-radar-manufacturing-facility-expansion-for-ltamds-2026-12/
+2026-12-11 16:46:38,867 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/uk-space-agency-calls-for-proposals-to-update-hydrographic-pnt-capability-2026-12/
+2026-12-11 16:46:38,875 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/jensen-huangs-statement-to-us-house-intelligence-committee-2026-12/
+2026-12-11 16:46:38,884 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/50m-boost-for-scaling-inference-lab-2026-12/
+2026-12-11 16:46:38,892 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/16000-humanoid-robots-sold-in-q3-2026-12/
+2026-12-11 16:46:38,899 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/thin-film-compact-termination-resistor-with-20-db-return-loss-2026-12/
+2026-12-11 16:46:38,905 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/efinix-launches-titanium-ti125-development-kit-2026-12/
+2026-12-11 16:46:38,913 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/products/sensors-products/vision-components-introducing-vc-mipi-blueline-camera-modules-at-ces-2026-12/
+2026-12-11 16:46:38,921 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/why-fine-pitch-assembly-is-becoming-a-materials-and-process-challenge-2026-12/
+2026-12-11 16:46:38,930 INFO ingest.dedup: queued new item https://www.electronicsweekly.com/news/business/distribution/digikey-launches-its-annual-digiwish-holiday-giveaway-2026-12/
+2026-12-11 16:46:38,934 INFO ingest.run: news https://www.electronicsweekly.com/news/: created=10 updated=0 skipped=0 store_errors=0
+2026-12-11 16:46:41,411 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/products.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:41,640 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/Uncooled-Visible-and-Thermal-Bispectral-PTZ-Camera-with-Drone-Intrusion-Detection-pd546543048.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:42,345 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/PTZ-Day-Night-Surveillance-Camera-Systems-with-Thermal-Imaging-pd530599048.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:42,856 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/1280-1024-10-25km-Mid-To-Long-distance-Detection-And-Monitoring-Uncooled-PTZ-Camera-with-Continuous-360-Rotation-pd575025838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:43,093 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/Versatile-Multi-Sensor-Thermal-PTZ-Camera-pd572838348.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:43,776 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/8km-Long-range-1920-1080-HD-U-Shaped-Marine-Gyro-Stabilized-EO-IR-Camera-pd536961248.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:44,220 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/10Km-High-Resolution-2688-1520-Vehicle-Mounted-Long-Range-Thermal-Imaging-Camera-for-Security-Suvellience-LRF-Border-Security-pd513846838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:44,639 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/12Km-Ultra-Long-range-thermal-Infrared-PTZ-IP-Uncooled-Thermal-Camera-with-Laser-Rangefinder-pd563846838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:45,415 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/5km-range-4MP-Long-Range-Thermal-Imaging-PTZ-Dome-Camera-for-Fishery-Monitoring-with-5km-LRF-pd506386838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:45,670 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/1080P-Long-Range-15mm-850mm-Lens-Airbone-Mounted-Ultra-Long-Range-Multi-Sensor-Camera-with-Auto-Tracking-pd535386838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:45,901 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/Long-Range-Detection-Multi-Spectrum-Thermal-Stabilized-Imaging-PTZ-Camera-with-Laser-Illuminator-pd505228838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:46,645 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/3km-HD-2688-1520-Marine-Long-Range-Gyro-Stabilized-Thermal-Camera-with-Accurate-Positioning-And-Coastal-Monitoring-pd580016838.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:47,043 INFO httpx: HTTP Request: GET https://www.ryanoptics.com/HD-120mm-Thermal-Lens-High-Precision-Globe-Shaped-Marine-Thermal-Camera-Gyro-Stabilizer-pd566018048.html "HTTP/1.1 200 OK"
+2026-12-11 16:46:47,161 INFO ingest.dedup: queued new item https://www.ryanoptics.com/Uncooled-Visible-and-Thermal-Bispectral-PTZ-Camera-with-Drone-Intrusion-Detection-pd546543048.html
+2026-12-11 16:46:47,169 INFO ingest.dedup: queued new item https://www.ryanoptics.com/PTZ-Day-Night-Surveillance-Camera-Systems-with-Thermal-Imaging-pd530599048.html
+2026-12-11 16:46:47,176 INFO ingest.dedup: queued new item https://www.ryanoptics.com/1280-1024-10-25km-Mid-To-Long-distance-Detection-And-Monitoring-Uncooled-PTZ-Camera-with-Continuous-360-Rotation-pd575025838.html
+2026-12-11 16:46:47,184 INFO ingest.dedup: queued new item https://www.ryanoptics.com/Versatile-Multi-Sensor-Thermal-PTZ-Camera-pd572838348.html
+2026-12-11 16:46:47,193 INFO ingest.dedup: queued new item https://www.ryanoptics.com/8km-Long-range-1920-1080-HD-U-Shaped-Marine-Gyro-Stabilized-EO-IR-Camera-pd536961248.html
+2026-12-11 16:46:47,201 INFO ingest.dedup: queued new item https://www.ryanoptics.com/10Km-High-Resolution-2688-1520-Vehicle-Mounted-Long-Range-Thermal-Imaging-Camera-for-Security-Suvellience-LRF-Border-Security-pd513846838.html
+2026-12-11 16:46:47,207 INFO ingest.dedup: queued new item https://www.ryanoptics.com/12Km-Ultra-Long-range-thermal-Infrared-PTZ-IP-Uncooled-Thermal-Camera-with-Laser-Rangefinder-pd563846838.html
+2026-12-11 16:46:47,215 INFO ingest.dedup: queued new item https://www.ryanoptics.com/5km-range-4MP-Long-Range-Thermal-Imaging-PTZ-Dome-Camera-for-Fishery-Monitoring-with-5km-LRF-pd506386838.html
+2026-12-11 16:46:47,224 INFO ingest.dedup: queued new item https://www.ryanoptics.com/1080P-Long-Range-15mm-850mm-Lens-Airbone-Mounted-Ultra-Long-Range-Multi-Sensor-Camera-with-Auto-Tracking-pd535386838.html
+2026-12-11 16:46:47,232 INFO ingest.dedup: queued new item https://www.ryanoptics.com/Long-Range-Detection-Multi-Spectrum-Thermal-Stabilized-Imaging-PTZ-Camera-with-Laser-Illuminator-pd505228838.html
+2026-12-11 16:46:47,238 INFO ingest.dedup: queued new item https://www.ryanoptics.com/3km-HD-2688-1520-Marine-Long-Range-Gyro-Stabilized-Thermal-Camera-with-Accurate-Positioning-And-Coastal-Monitoring-pd580016838.html
+2026-12-11 16:46:47,246 INFO ingest.dedup: queued new item https://www.ryanoptics.com/HD-120mm-Thermal-Lens-High-Precision-Globe-Shaped-Marine-Thermal-Camera-Gyro-Stabilizer-pd566018048.html
+2026-12-11 16:46:47,251 INFO ingest.run: products https://www.ryanoptics.com/products.html: created=12 updated=0 skipped=0 store_errors=0
+2026-12-11 16:46:51,555 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 16:47:00,775 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 16:47:12,653 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 16:48:11,976 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
