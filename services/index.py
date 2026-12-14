@@ -76,6 +76,11 @@ def upsert_item(
     item: ContentItem,
     client: LLMClient | None = None,
 ) -> list[Chunk]:
+    # Новости не индексируем для бота — мешают поиску по продуктам
+    source_type = getattr(item.source_type, "value", item.source_type)
+    if source_type == "news":
+        logger.info("skip indexing news item %s for bot RAG", item.id)
+        return []
     chunks = chunk_item(item)
     collection = get_collection()
     fresh = {chunk.key for chunk in chunks}
