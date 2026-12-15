@@ -103,7 +103,7 @@ def _upload_page() -> None:
     if st.button("Загрузить и отправить в пайплайн"):
         try:
             with _session() as session:
-                item = create_item_from_pdf(
+                item = upload_pdf_to_queue(
                     session,
                     uploaded.getvalue(),
                     uploaded.name,
