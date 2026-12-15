@@ -1,4 +1,5 @@
 from datetime import UTC, date, datetime, timedelta
+from unittest.mock import MagicMock
 
 import pytest
 from sqlmodel import select
@@ -11,6 +12,7 @@ from admin.actions import (
     reject_from_review,
     set_pipeline_mode,
     usage_report,
+    upload_pdf_to_queue,
 )
 from app.models import (
     AuditLog,
@@ -202,3 +204,38 @@ def test_last_run_errors_keeps_only_the_latest_run():
         "CMSError: down"
     )
     assert last_run_errors("nothing happened") == ""
+
+
+# ===== ТЕСТЫ ДЛЯ ЗАГРУЗКИ PDF =====
+
+def test_upload_pdf_to_queue(session, monkeypatch, tmp_path):
+    """Тест: загрузка PDF создает запись в базе и сохраняет файл."""
+    monkeypatch.setattr("admin.actions.Path", lambda x: tmp_path / "uploads")
+
+    mock_file = MagicMock()
+    mock_file.name = "test_doc.pdf"
+    mock_file.getbuffer.return_value = b"%PDF-1.4 fake content"
+
+    item = upload_pdf_to_queue(session, mock_file, text="Тестовый текст из PDF, который точно длиннее пятидесяти символов для проверки.")
+
+    assert item.id is not None
+    assert item.source_type == "pdf"
+    assert item.title_original == "test_doc.pdf"
+    assert item.body_original == "Тестовый текст из PDF, который точно длиннее пятидесяти символов для проверки."
+    assert item.status == ContentStatus.FETCHED
+    assert item.needs_ocr is False
+    
+def test_upload_pdf_as_scan(session, monkeypatch, tmp_path):
+    """Тест: если текст не извлечен (скан), ставится needs_ocr=True."""
+    monkeypatch.setattr("admin.actions.Path", lambda x: tmp_path / "uploads")
+
+    mock_file = MagicMock()
+    mock_file.name = "scan.pdf"
+    mock_file.getbuffer.return_value = b"%PDF-1.4 scan"
+
+    monkeypatch.setattr("ingest.fetcher.extract_text_from_pdf", lambda path: "")
+
+    item = upload_pdf_to_queue(session, mock_file)
+
+    assert item.needs_ocr is True
+    assert item.body_original == ""

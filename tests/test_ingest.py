@@ -381,3 +381,19 @@ def _blank_pdf() -> bytes:
     buffer = io.BytesIO()
     writer.write(buffer)
     return buffer.getvalue()
+
+    # ===== ТЕСТ ДЛЯ ИЗВЛЕЧЕНИЯ ТЕКСТА ИЗ ЛОКАЛЬНОГО PDF =====
+
+def test_extract_text_from_pdf():
+    """Тест: извлечение текста из реального PDF-файла (из фикстуры)."""
+    from ingest.fetcher import extract_text_from_pdf
+    from pathlib import Path
+    import pytest
+    
+    pdf_path = Path("tests/fixtures/sample.pdf")
+    if not pdf_path.exists():
+        pytest.skip("sample.pdf not found in fixtures")
+    
+    text = extract_text_from_pdf(str(pdf_path))
+    assert len(text) > 0  # Текст извлечен
+    assert isinstance(text, str)

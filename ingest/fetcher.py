@@ -422,3 +422,18 @@ def _local_name(tag: str) -> str:
 
 def _collapse(value: str) -> str:
     return _WS.sub(" ", value).strip()
+
+from pypdf import PdfReader
+
+def extract_text_from_pdf(file_path: str) -> str:
+    """
+    Извлекает текст из локального PDF-файла.
+    Если файл — скан без текстового слоя, вернет пустую строку.
+    """
+    reader = PdfReader(file_path)
+    text = ""
+    for page in reader.pages:
+        extracted = page.extract_text()
+        if extracted:
+            text += extracted + "\n"
+    return text.strip()

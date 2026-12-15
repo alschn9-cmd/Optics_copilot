@@ -1,6 +1,7 @@
 import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+import hashlib
 
 from sqlmodel import Session, select
 
@@ -191,3 +192,39 @@ def _aware(moment: datetime) -> datetime:
 def _in(moment: datetime, begin: datetime, until: datetime) -> bool:
     current = _aware(moment)
     return begin <= current < until
+
+def upload_pdf_to_queue(session: Session, uploaded_file, text: str | None = None) -> ContentItem:
+    """
+    Сохраняет загруженный через Streamlit PDF в /app/uploads,
+    извлекает текст и создает ContentItem со статусом fetched.
+    """
+    from pathlib import Path
+    upload_dir = Path("/app/uploads")
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    
+    safe_name = Path(uploaded_file.name).name
+    file_path = upload_dir / safe_name
+    
+    with open(file_path, "wb") as f:
+        f.write(uploaded_file.getbuffer())
+    
+    # Если текст не передан снаружи — извлекаем из PDF
+    if text is None:
+        from ingest.fetcher import extract_text_from_pdf
+        text = extract_text_from_pdf(str(file_path))
+    
+    needs_ocr = len(text.strip()) < 50
+    
+    item = ContentItem(
+        source_url=f"local://uploads/{safe_name}",
+        source_type="pdf",
+        title_original=safe_name,
+        body_original=text,
+        needs_ocr=needs_ocr,
+        content_hash=hashlib.sha256(text.encode()).hexdigest() if text else "",
+        status=ContentStatus.FETCHED,
+    )
+    session.add(item)
+    session.commit()
+    session.refresh(item)
+    return item

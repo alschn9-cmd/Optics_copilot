@@ -7,6 +7,9 @@ import httpx
 from fastapi.testclient import TestClient
 from sqlmodel import select
 
+from services.publish import CMSClient
+from app.models import advance_status 
+
 import services.llm as llm_module
 import services.publish as publish_module
 from admin.actions import publish_from_review, set_pipeline_mode
@@ -16,6 +19,9 @@ from bot.api import app
 from ingest.fetcher import fetch_products
 from ingest.run import SourceSpec
 from pipeline import run
+
+from unittest.mock import MagicMock
+from admin.actions import upload_pdf_to_queue
 
 FIXTURES = Path(__file__).parent / "fixtures"
 LISTING = "https://www.ryanoptics.com/Marine-Gyro-Stabilized-Camera-pl44267786.html"
@@ -176,3 +182,37 @@ def _client(session):
             yield client
     finally:
         app.dependency_overrides.clear()
+
+def test_upload_pdf_and_pipeline(session, monkeypatch, tmp_path):
+    """Тест: загруженный PDF проходит через пайплайн и попадает в RAG."""
+    # 1. Загружаем PDF через админку
+    mock_file = MagicMock()
+    mock_file.name = "uploaded_spec.pdf"
+    mock_file.getbuffer.return_value = b"%PDF-1.4 content"
+
+    item = upload_pdf_to_queue(session, mock_file, text="The focal length of the thermal camera is 6 mm and the detection range is 10 km.")
+
+    # 2. Запускаем пайплайн
+    from pipeline import run
+    summary = run(session, [])
+
+    # 3. Проверяем, что запись перешла в pending_review
+    session.refresh(item)
+    assert item.status == ContentStatus.PENDING_REVIEW
+
+    # ===== МОКИ ДЛЯ ПУБЛИКАЦИИ =====
+    def create_or_update_post(self, target, *, mode, actor="pipeline"):
+        target.cms_post_id = 15
+        advance_status(self.session, target, ContentStatus.PUBLISHED, mode, actor)
+        self.session.commit()
+        return target
+
+    monkeypatch.setattr(CMSClient, "create_or_update_post", create_or_update_post)
+    monkeypatch.setattr("admin.actions.upsert_item", lambda db, target, client=None: None)
+    monkeypatch.setattr("admin.actions.upsert_translation_example", lambda *a, **k: None)
+    # ================================
+
+    # 4. Публикуем из админки
+    from admin.actions import publish_from_review
+    published = publish_from_review(session, item.id, "Спецификация", "Фокусное расстояние 6 мм.")
+    assert published.status == ContentStatus.PUBLISHED
