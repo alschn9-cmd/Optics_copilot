@@ -16,7 +16,7 @@ from admin.actions import (
     review_queue,
     set_pipeline_mode,
     usage_report,
-    create_item_from_pdf,
+    upload_pdf_to_queue,
 )
 from app.db import engine, init_db
 from app.models import ContentItem
