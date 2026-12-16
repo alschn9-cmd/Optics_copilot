@@ -105,8 +105,7 @@ def _upload_page() -> None:
             with _session() as session:
                 item = upload_pdf_to_queue(
                     session,
-                    uploaded.getvalue(),
-                    uploaded.name,
+                    uploaded,
                     title_hint=title or None,
                 )
             st.success(f"Создана запись #{item.id}, статус: {item.status.value}")
