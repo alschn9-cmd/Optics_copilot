@@ -193,7 +193,7 @@ def _in(moment: datetime, begin: datetime, until: datetime) -> bool:
     current = _aware(moment)
     return begin <= current < until
 
-def upload_pdf_to_queue(session: Session, uploaded_file, text: str | None = None) -> ContentItem:
+def upload_pdf_to_queue(session: Session, uploaded_file, text: str | None = None, title_hint: str | None = None) -> ContentItem:
     """
     Сохраняет загруженный через Streamlit PDF в /app/uploads,
     извлекает текст и создает ContentItem со статусом fetched.
@@ -218,7 +218,7 @@ def upload_pdf_to_queue(session: Session, uploaded_file, text: str | None = None
     item = ContentItem(
         source_url=f"local://uploads/{safe_name}",
         source_type="pdf",
-        title_original=safe_name,
+        title_original=title_hint or safe_name,
         body_original=text,
         needs_ocr=needs_ocr,
         content_hash=hashlib.sha256(text.encode()).hexdigest() if text else "",
